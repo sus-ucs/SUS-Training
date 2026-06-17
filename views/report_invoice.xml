@@ -1,0 +1,780 @@
+<odoo>
+    <data>
+        <template id="report_invoice_custom">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <!--                    <t t-call="web.external_layout">-->
+                    <div class="page">
+                        <div style="border: 1.5px solid black; width: 100%; font-family: Arial, sans-serif; color: black;">
+                            <table style="width: 100%; border-bottom: 1px solid black; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 15%; border-right: 1px solid black; padding: 10px; text-align: center; vertical-align: middle;">
+                                        <div style="background-color: #c00c0c; width: 70px; height: 70px; display: inline-block; position: relative; border-radius: 3px;">
+                                            <span style="color: white; font-family: 'Brush Script MT', cursive, sans-serif; font-size: 24px; position: absolute; bottom: 8px; right: 8px; transform: rotate(-12deg); font-weight: bold;">
+                                                Varun
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td style="width: 85%; padding: 8px; text-align: center; vertical-align: top;">
+                                        <div style="font-size: 18px; font-weight: bold; color: #c00c0c; letter-spacing: 0.5px;">
+                                            VARUN CASTING CO.
+                                        </div>
+                                        <div style="font-size: 10px; font-weight: bold; text-decoration: underline; margin-bottom: 4px;">
+                                            Manufacture of Cylinder Head
+                                        </div>
+                                        <div style="font-size: 8px; color: #333; line-height: 1.3;">
+                                            NH8B, GONDAL ROAD, SURVEY NO.150 PARDI TO PADAVALA ROAD, VILL-PADAVALA,
+                                            TA.KOTDA SANGANI DIS.RAJKOT, AT:PADAVALA-360024
+                                        </div>
+                                        <table style="width: 100%; margin-top: 6px; font-size: 8px; border-top: 1px dashed #999; padding-top: 2px;">
+                                            <tr>
+                                                <td style="text-align:left; border:none; padding:0;">
+
+                                                    E-mail :
+
+                                                    <t t-if="company_email">
+                                                        <span t-out="company_email"/>
+                                                    </t>
+
+                                                    <t t-else="">
+                                                        <span>info@varuncasting.com</span>
+                                                    </t>
+
+                                                </td>
+
+
+                                                <td style="text-align:right; border:none; padding:0;">
+
+                                                    web :
+
+                                                    <t t-if="company_website">
+                                                        <span t-out="company_website"/>
+                                                    </t>
+
+                                                    <t t-else="">
+                                                        <span>www.varuncasting.com</span>
+                                                    </t>
+
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+
+                            <table style="width:100%; border:1px solid black; border-collapse:collapse; font-size:14px;">
+
+                                <tr>
+                                    <td style="width:45%; border-right:1px solid black; padding:8px;">
+
+                                        <b>GST No. :</b>
+                                        <span>24AAMFV5464H1ZT</span>
+
+                                        <br/>
+
+                                        <b>PAN No. :</b>
+                                        <span>AAMFV5464H</span>
+
+                                        <br/>
+
+                                        <b>STATE :</b>
+                                        <span>GUJARAT</span>
+
+                                    </td>
+
+
+                                    <td style="width:35%; text-align:center; border-right:1px solid black;">
+
+                                        <div style="border-bottom:1px solid black; padding:5px;">
+                                            <b>DEBIT MEMO</b>
+                                        </div>
+
+                                        <div style="padding:10px;">
+                                            <h3>
+                                                TAX INVOICE
+                                            </h3>
+                                        </div>
+
+                                    </td>
+
+
+                                    <td style="width:20%; text-align:center;">
+
+                                        <b>ORIGINAL FOR BUYER</b>
+
+                                        <br/>
+                                        <br/>
+
+                                        Invoice No:
+
+                                        <br/>
+
+                                        <h2>
+                                            2425/211
+                                        </h2>
+
+                                    </td>
+
+
+                                </tr>
+
+                            </table>
+                            <table style="width: 100%; border-bottom: 1px solid black; border-collapse: collapse; font-size: 9px;">
+
+                                <tr>
+
+                                    <td style="width:50%; border-right:1px solid black; padding:6px; vertical-align:top;">
+
+                                        <div style="font-size:8px; font-weight:bold; text-decoration:underline; margin-bottom:4px; color:#555;">
+                                            Name &amp; Address of Consignee &amp; Buyer:
+                                        </div>
+
+                                        <div style="font-size:10px; font-weight:bold; margin-bottom:3px;">
+                                            ABC INDUSTRIES
+                                        </div>
+
+                                        <div style="line-height:1.3; margin-bottom:6px; font-size:8.5px;">
+                                            Plot No. 25, Industrial Area
+                                            <br/>
+                                            Rajkot, Gujarat - 360024
+                                            <br/>
+                                            India
+                                        </div>
+                                        <div style="font-size:8.5px; line-height:1.8;">
+
+                                            <strong>Your G.S.T. No. :</strong>
+                                            <span style="display:inline-block; width:90px;">
+                                                23AABCE9378F3ZI
+                                            </span>
+
+
+                                            <strong>Name of Goods :</strong>
+                                            <span>
+                                                CYL. HEAD CASTING
+                                            </span>
+
+
+                                            <br/>
+
+
+                                            <strong>PAN No. :</strong>
+                                            <span style="display:inline-block; width:125px;">
+                                                AABCE9378F
+                                            </span>
+
+
+                                            <strong>HSN No. :</strong>
+                                            <span>
+                                                73259910
+                                            </span>
+
+
+                                        </div>
+
+
+                                    </td>
+
+
+                                    <!-- Logistics Details -->
+                                    <td style="width:50%; padding:0; vertical-align:top;">
+                                        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+
+                                            <!-- Invoice No -->
+                                            <tr style="background:#ddd; border-bottom:1px solid black;">
+
+                                                <td colspan="2" style="padding:8px; border:1px solid black;">
+
+                                                    <strong style="font-size:16px;">
+
+                                                        <span>
+                                                            Invoice No.:
+                                                        </span>
+
+                                                        <span style="display:inline-block; width:70px;">
+                                                            2425/211
+                                                        </span>
+
+
+                                                        <span>
+                                                            Date:
+                                                        </span>
+
+                                                        <span>
+                                                            03/05/2024
+                                                        </span>
+
+                                                    </strong>
+                                                </td>
+
+                                            </tr>
+
+
+                                            <!-- Challan -->
+                                            <tr>
+
+                                                <td style="width:50%; padding:6px;">
+
+                                                    <strong>
+                                                        <span style="display:inline-block; width:90px;">
+                                                            Challan No. :
+                                                        </span>
+                                                    </strong>
+
+                                                    <span>
+                                                        CH-001
+                                                    </span>
+
+                                                </td>
+
+                                                <td style="padding:6px;">
+                                                    Date:
+                                                </td>
+
+                                            </tr>
+
+
+                                            <!-- Order No -->
+                                            <td colspan="2" style="padding:6px;">
+
+                                                <strong>
+                                                    <span style="display:inline-block; width:100px;">
+                                                        Your Order No. :
+                                                    </span>
+                                                </strong>
+
+                                                <span>
+                                                    1631011265 E494 VECV
+                                                </span>
+
+                                            </td>
+
+
+                                            <!-- Order Date -->
+                                            <tr>
+
+                                                <td colspan="2" style="padding:6px;">
+
+                                                    <strong>
+                                                        <span style="display:inline-block; width:100px;">
+                                                            Order Date :
+                                                        </span>
+                                                    </strong>
+
+                                                    <span>
+                                                        07/10/2022
+                                                    </span>
+
+                                                </td>
+
+                                            </tr>
+
+
+                                            <!-- Transport -->
+                                            <tr>
+
+                                                <td colspan="2" style="padding:6px;">
+
+                                                    <strong>
+                                                        <span style="display:inline-block; width:100px;">
+                                                            Transport :
+                                                        </span>
+                                                    </strong>
+
+                                                    <span>
+                                                        JAI ORIENT SCM PVT
+                                                    </span>
+
+                                                    <br/>
+
+                                                    <span style="display:inline-block; width:100px;"></span>
+
+                                                    <span>
+                                                        LTD.-24AAECJ8500H1ZS
+                                                    </span>
+
+
+                                                </td>
+
+                                            </tr>
+
+
+                                            <!-- LR -->
+                                            <tr>
+
+                                                <td style="padding:6px;">
+
+                                                    <strong>
+                                                        <span style="display:inline-block; width:100px;">
+                                                            L.R. No. :
+                                                        </span>
+                                                    </strong>
+
+                                                    <span>
+                                                        24105554
+                                                    </span>
+
+                                                </td>
+
+                                                <td style="padding:6px;">
+
+                                                    Date: 03/05/24
+
+                                                </td>
+
+
+                                            </tr>
+
+
+                                        </table>
+
+                                    </td>
+
+
+                                </tr>
+
+                            </table>
+                            <table style="width:100%; border-collapse:collapse; border-bottom:1px solid black; font-size:9px;">
+
+                                <thead>
+
+                                    <tr style="border-bottom:1px solid black; background:#f5f5f5; font-size:8.5px;">
+
+                                        <th style="width:5%; border-right:1px solid black; padding:4px; text-align:center;">
+                                            Sr.
+                                        </th>
+
+                                        <th style="width:53%; border-right:1px solid black; padding:4px; text-align:left;">
+                                            Description of Goods
+                                        </th>
+
+                                        <th style="width:14%; border-right:1px solid black; padding:4px; text-align:right;">
+                                            Total Qty
+                                        </th>
+
+                                        <th style="width:13%; border-right:1px solid black; padding:4px; text-align:right;">
+                                            Net Price
+                                        </th>
+
+                                        <th style="width:15%; padding:4px; text-align:right;">
+                                            Amount
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+                                    <t t-set="sr_no" t-value="1"/>
+
+
+                                    <t t-foreach="o.invoice_line_ids.filtered(lambda l: l.display_type == 'product')"
+                                       t-as="line">
+
+
+                                        <tr>
+
+                                            <!-- Serial No Dynamic -->
+                                            <td style="border-right:1px solid black; text-align:center; padding:5px;">
+                                                <span t-out="sr_no"/>
+                                            </td>
+
+
+                                            <!-- Product Dynamic -->
+                                            <td style="border-right:1px solid black; padding:5px;">
+
+                                                <b>
+                                                    HSN No. :
+                                                </b>
+
+
+                                                <br/>
+
+                                                <b>
+                                                    <span t-out="line.name"/>
+                                                </b>
+
+
+                                            </td>
+
+
+                                            <!-- Quantity Dynamic -->
+                                            <td style="border-right:1px solid black; text-align:right; padding:5px;">
+
+                                                <b>
+                                                    <span t-out="int(line.quantity)"/>
+                                                </b>
+
+                                                NOS.
+
+                                            </td>
+
+
+                                            <!-- Price Dynamic -->
+                                            <td style="border-right:1px solid black; text-align:right; padding:5px;">
+
+                                                <span t-field="line.price_unit"/>
+                                            </td>
+
+
+                                            <!-- Amount Dynamic -->
+                                            <td style="text-align:right; padding:5px;">
+
+                                                <span t-field="line.price_subtotal"/>
+
+                                            </td>
+
+
+                                        </tr>
+
+
+                                        <t t-set="sr_no" t-value="sr_no + 1"/>
+
+
+                                    </t>
+
+
+                                    <!-- Static Empty Space -->
+                                    <tr style="height:180px;">
+
+                                        <td style="border-right:1px solid black;"></td>
+                                        <td style="border-right:1px solid black;"></td>
+                                        <td style="border-right:1px solid black;"></td>
+                                        <td style="border-right:1px solid black;"></td>
+                                        <td></td>
+
+                                    </tr>
+
+
+                                    <!-- Total Row -->
+
+                                    <tr style="border-top:1px solid black; font-weight:bold;">
+
+
+                                        <td style="border-right:1px solid black;"></td>
+
+
+                                        <td style="border-right:1px solid black;">
+                                            Total
+                                        </td>
+
+
+                                        <td style="border-right:1px solid black; text-align:right;">
+
+                                            <t t-set="total_qty"
+                                               t-value="sum(l.quantity for l in o.invoice_line_ids.filtered(lambda l:l.display_type=='product'))"/>
+
+
+                                            <span t-out="int(total_qty)"/>
+
+                                        </td>
+
+
+                                        <td style="border-right:1px solid black; text-align:right;">
+
+                                            Sub Total
+
+                                        </td>
+
+
+                                        <td style="text-align:right;">
+
+                                            <span t-field="o.amount_untaxed"/>
+
+                                        </td>
+
+
+                                    </tr>
+
+
+                                </tbody>
+
+
+                            </table>
+                            <table style="width:100%; border-bottom:1px solid black; border-collapse:collapse; font-size:8.5px;">
+
+                                <tr>
+
+                                    <!-- LEFT SIDE -->
+
+                                    <td style="width:65%; border-right:1px solid black; padding:6px;">
+                                        <div style="font-size:8.5px; line-height:1.5;"></div>
+
+                                        <span>
+                                            <b>Document :</b>
+                                            DIRECT
+                                        </span>
+
+                                        <span style="display:inline-block; width:50px;"></span>
+
+
+                                        <span>
+                                            <b>Cases :</b>
+                                            10
+                                        </span>
+
+                                        <span style="display:inline-block; width:50px;"></span>
+
+
+                                        <span>
+                                            <b>Vehicle No :</b>
+                                            GJ03AB1234
+                                        </span>
+
+
+                                        <br/>
+
+
+                                        <span>
+                                            <b>Box :</b>
+                                            5
+                                        </span>
+                                        0;
+
+                                        <span style="display:inline-block; width:50px;"></span>
+
+
+                                        <span>
+                                            <b>A/c. No :</b>
+                                            123456789
+                                        </span>
+
+                                        <span style="display:inline-block; width:50px;"></span>
+
+
+                                        <span>
+                                            <b>Freight :</b>
+                                            PAID
+                                        </span>
+                                        <br/>
+
+                                        <b style="text-decoration:underline;">
+                                            GST Summary :
+                                        </b>
+
+
+                                        <table style="width:100%; border-collapse:collapse; font-size:8px;">
+
+
+                                            <tr style="background:#f5f5f5;">
+
+                                                <th style="border:1px solid black;">
+                                                    GST Summary
+                                                </th>
+
+                                                <th style="border:1px solid black;">
+                                                    Taxable Amnt
+                                                </th>
+
+                                                <th style="border:1px solid black;">
+                                                    IGST %
+                                                </th>
+
+                                                <th style="border:1px solid black;">
+                                                    IGST AMT
+                                                </th>
+
+                                                <th style="border:1px solid black;">
+                                                    Total GST
+                                                </th>
+
+
+                                            </tr>
+
+
+                                            <tr>
+
+                                                <td style="border:1px solid black;">
+                                                    IGST 18%
+                                                </td>
+
+
+                                                <td style="border:1px solid black;">
+                                                    63960.00
+                                                </td>
+
+
+                                                <td style="border:1px solid black;">
+                                                    18%
+                                                </td>
+
+
+                                                <td style="border:1px solid black;">
+                                                    11512.80
+                                                </td>
+
+
+                                                <td style="border:1px solid black;">
+                                                    11512.80
+                                                </td>
+
+
+                                            </tr>
+
+
+                                        </table>
+
+
+                                    </td>
+
+
+                                    <!-- RIGHT SIDE -->
+
+                                    <td style="width:35%;">
+
+                                        <table style="width:100%; border-collapse:collapse;">
+
+
+                                            <tr style="border-bottom:1px solid black;">
+
+                                                <td>
+                                                    <b>Sub Total :</b>
+                                                </td>
+
+
+                                                <td style="text-align:right;">
+
+                                                    <span t-field="o.amount_untaxed"
+                                                          t-options='{"widget":"monetary","display_currency":o.currency_id}'/>
+
+                                                </td>
+
+                                            </tr>
+
+
+                                            <!-- Dynamic Tax From Invoice -->
+
+                                            <t t-foreach="o.line_ids.filtered(lambda l:l.display_type == 'tax')"
+                                               t-as="tax_line">
+
+
+                                                <tr style="border-bottom:1px solid black;">
+
+
+                                                    <td>
+                                                        <span t-out="tax_line.name"/>
+                                                    </td>
+
+
+                                                    <td style="text-align:right;">
+
+                                                        <span t-field="tax_line.price_subtotal"
+                                                              t-options='{"widget":"monetary","display_currency":o.currency_id}'/>
+
+                                                    </td>
+
+
+                                                </tr>
+
+
+                                            </t>
+
+
+                                            <tr style="background:#dcdcdc; font-size:11px; font-weight:bold;">
+
+
+                                                <td>
+                                                    Grand Total :
+                                                </td>
+
+
+                                                <td style="text-align:right;">
+
+
+                                                    <span t-field="o.amount_total"
+                                                          t-options='{"widget":"monetary","display_currency":o.currency_id}'/>
+
+
+                                                </td>
+
+
+                                            </tr>
+
+
+                                        </table>
+
+
+                                    </td>
+
+
+                                </tr>
+
+
+                            </table>
+
+
+                            <div style="border-bottom: 1px solid black; padding: 6px 8px; font-size: 8.5px; font-weight: bold;">
+
+                                Rupees :
+
+                                <t t-if="o.amount_total_words">
+                                    <span t-out="o.amount_total_words"/>
+                                </t>
+
+                                <t t-else="">
+                                    <span>Five Thousand Seven HUndred Fifty</span>
+                                </t>
+
+                            </div>
+
+                            <div style="border-bottom:1px solid black; padding:6px 8px; font-size:8.5px; line-height:1.5;">
+
+
+                                <b>e-Invoice Ack No. :</b>
+                                123456789012
+
+                                <span style="display:inline-block; width:60px;"></span>
+
+                                <b>e-Invoice Ack Date :</b>
+                                12/06/2026
+
+
+                                <br/>
+
+
+                                <b>e-Invoice IRN :</b>
+                                1a2b3c4d5e6f789012345678901234567890abcdef
+
+
+                                <br/>
+
+
+                                <b>eWayBill No. :</b>
+                                451234567890
+
+
+
+
+                            </div>
+                            <table style="width: 100%; border-collapse: collapse; font-size: 8.5px;">
+                                <tr>
+                                    <td style="width: 50%; border-right: 1px solid black; padding: 6px 8px; vertical-align: top; position: relative; height: 75px;">
+                                        <div style="font-style: italic; font-size: 8px; color: #444;">Received the goods
+                                            in good condition &amp; as per specification.
+                                        </div>
+                                        <div style="position: absolute; bottom: 6px; left: 8px; font-weight: bold;">
+                                            Receiver's Signature :
+                                        </div>
+                                    </td>
+                                    <td style="width: 50%; padding: 6px 8px; vertical-align: top; text-align: right; position: relative; height: 75px;">
+                                        <div style="font-weight: bold;">For, VARUN CASTING CO.</div>
+                                        <div style="position: absolute; bottom: 6px; right: 8px; font-weight: bold;">
+                                            Authorised Signatory
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+
+                        </div>
+                    </div>
+
+                </t>
+                <!--    </t>-->
+            </t>
+        </template>
+
+    </data>
+</odoo>

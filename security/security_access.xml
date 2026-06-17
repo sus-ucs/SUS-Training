@@ -1,0 +1,13 @@
+<odoo>
+
+<!--    <record model="res.groups.privilege" id="res_groups_privilege_accounting">-->
+<!--        <field name="name">Accounting</field>-->
+<!--        <field name="category_id" ref="base.module_category_accounting"/>-->
+<!--        <field name="sequence">10</field>-->
+<!--    </record>-->
+
+    <record id="group_custom_invoice_user" model="res.groups">
+        <field name="name">Invoice Print Access</field>
+    </record>
+
+</odoo>
