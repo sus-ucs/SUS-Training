@@ -1,0 +1,91 @@
+<odoo>
+    <data>
+    <record id="seq_school_code" model="ir.sequence">
+        <field name="name">School</field>
+        <field name="code">school.school</field>
+        <field name="prefix">SCH</field>
+        <field name="padding">3</field>
+    </record>
+    <record id="school_list_view" model="ir.ui.view">
+        <field name="name">school_list_view</field>
+        <field name="model">school.school</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="address"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </list>
+        </field>
+    </record>
+    <record id="school_form_view" model="ir.ui.view">
+        <field name="name">school_form_view</field>
+        <field name="model">school.school</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_schools" type="object" class="oe_stat_button" icon="fa-users">
+                                <field string="Schools" name="view_schools" widget="statinfo"/>
+                            </button>
+                        </div>
+                    <header>
+                        <button name="search_schools" string="Search Schools" type="object" class="btn-primary"/>
+                    </header>
+                    <group>
+                            <field name="name"/>
+                            <field name="code" />
+                            <field name="address"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="currency_id"/>
+                            <field name="fees" widget="monetary"/>
+                            <field name="is_active" widget="boolean_toggle"/>
+                            <field name="student_count"/>
+                            <field name="teacher_count"/>
+                    </group>
+                    <notebook>
+                        <page name="student" string="Student">
+                            <field name="student_ids">
+                            <list>
+<!--                                <field name="name"/>-->
+                                <field name="roll"/>
+                                <field name="percentage" widget="percentpie"/>
+                                <field name="gender"/>
+                            </list>
+                            </field>
+                        </page>
+                        <page name="teacher" string="Teachers">
+                            <field name="teacher_ids" widget="many2many_tags">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="employeeCode"/>
+                                    <field name="experience"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="subject" string="Subjects">
+                            <field name="subject_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="subject_code"/>
+                                    <field name="max_marks"/>
+                                    <field name="passing_marks"/>
+                                    <field name="subject_type"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="school_action" model="ir.actions.act_window">
+        <field name="name">School Module</field>
+        <field name="res_model">school.school</field>
+        <field name="view_mode">list,form</field>
+    </record>
+   <menuitem id="school_menu_root" name="Schools" parent="menu_root" action="school_action"/>
+    </data>
+</odoo>

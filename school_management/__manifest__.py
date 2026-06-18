@@ -6,7 +6,7 @@
     'category': 'category',
     'description': """ All about the school management system """,
 
-    'depends': ['base','mail','contacts','sale','sale_stock','delivery', 'purchase', 'crm'],
+    'depends': ['base', 'mail', 'contacts', 'sale', 'sale_stock', 'delivery', 'purchase', 'crm'],
 
     'data': [
         'security/ir.model.access.csv',
@@ -37,6 +37,10 @@
         'reports/invoice_template.xml',
         # 'reports/paperformat.xml',
 
+    ],
+
+    'demo': [
+        'demo/student_demo.xml',
     ],
     'installable': True,
     'license': 'LGPL-3',

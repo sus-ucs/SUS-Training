@@ -1,0 +1,21 @@
+<odoo>
+    <data>
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@id='languages']" position="after">
+                    <block title="Passing Marks"/>
+                    <setting string="Passing Marks"/>
+                    <field name="passing_marks"/>
+                </xpath>
+                <xpath expr="//div[@id='languages']" position="after">
+                    <block title="Allowed Percentage"/>
+                    <setting string="Maximum Allowed Percentage"/>
+                    <field name="maximum_allowed_discount_percentage" widget="percentage"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

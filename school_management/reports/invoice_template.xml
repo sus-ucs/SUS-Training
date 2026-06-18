@@ -1,0 +1,331 @@
+<!--<odoo>-->
+<!--    <data>-->
+<!--        <template id="report_custom_invoice">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="o">-->
+<!--                    <t t-call="web.external_layout">-->
+<!--                        <div class="page">-->
+<!--                            &lt;!&ndash;                            <table>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                <tr>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                    <td>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                        <strong style="font-size:18px;">&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                            <span t-field="o.company_id.name"/>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                        </strong>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                        <span t-field="o.company_id.partner_id.street"/>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                        <span t-field="o.company_id.partner_id.city"/>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                        <span t-field="o.company_id.partner_id.zip"/>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                        Email :<span t-field="o.company_id.email"/>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                    </td>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                                </tr>&ndash;&gt;-->
+<!--                            &lt;!&ndash;                            </table>&ndash;&gt;-->
+<!--                            <table class="table table-sm">-->
+<!--                                <tr>-->
+<!--                                    <td rowspan="6">-->
+<!--                                        <div>-->
+<!--                                            GST NO. : 29AAACH7409R1ZX.-->
+<!--                                        </div>-->
+
+<!--                                        <div>-->
+<!--                                            PAN NO. : MGXPS4321M-->
+<!--                                        </div>-->
+
+<!--                                        <div>-->
+<!--                                            STATE : GUJARAT-->
+<!--                                        </div>-->
+
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                                <tr>-->
+<!--                                    <td colspan="2">-->
+<!--                                        <strong>DEBIT MEMO ORIGINAL FOR BUYER</strong>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+
+<!--                                <tr>-->
+<!--                                    <td rowspan="2">-->
+<!--                                        <strong>TAX INVOICE</strong>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+
+<!--                                <tr>-->
+<!--                                    <td>Invoice No:-->
+<!--                                        <span t-field="o.name"/>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                            </table>-->
+<!--                            <table class="table table-bordered" style="width:100%;">-->
+
+<!--                                <tr>-->
+<!--                                    <td>-->
+<!--                                        <span>Name &amp; Address of Consignee &amp; Buyer:</span>-->
+
+<!--                                        <br/>-->
+
+<!--                                        <strong>-->
+<!--                                            VE COMMERCIAL VEHICLES LTD-->
+<!--                                        </strong>-->
+
+<!--                                        <br/>-->
+
+<!--                                        <span>-->
+<!--                                            PLOT NO 102 &amp; 102A, INDL AREA NO 1 PITHAMPUR DISTT DHAR,-->
+<!--                                            M.P.-->
+<!--                                        </span>-->
+
+<!--                                        <br/>-->
+<!--                                        <br/>-->
+
+<!--                                        <strong>-->
+<!--                                            <span>-->
+<!--                                                PITHAMPUR 454775 Madhya Pradesh-->
+<!--                                            </span>-->
+<!--                                        </strong>-->
+
+<!--                                    </td>-->
+
+<!--                                    <td>-->
+<!--                                        <table>-->
+<!--                                            <tr>-->
+
+<!--                                                <td>-->
+<!--                                                    <strong>Invoice No :</strong>-->
+<!--                                                    <span t-field="o.name"/>-->
+<!--                                                </td>-->
+
+<!--                                                <td>-->
+<!--                                                    <strong>Date :</strong>-->
+<!--                                                    <span t-field="o.invoice_date"/>-->
+<!--                                                </td>-->
+<!--                                            </tr>-->
+<!--                                        </table>-->
+<!--                                        <span>Challan No.</span>-->
+<!--                                        <br/>-->
+<!--                                        <span>Your Order No. : 1631011265 E494 VECV</span>-->
+<!--                                        <br/>-->
+<!--                                        <span>Order Date:07/10/2022</span>-->
+<!--                                        <br/>-->
+<!--                                        <span>Transport:JAI ORIENT SCM PVT LTD.-24AAECJ8500H1ZS</span>-->
+<!--                                        <br/>-->
+<!--                                        <span>LR.NO:24105554</span>-->
+<!--                                        <br/>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                            </table>-->
+
+<!--                            <table style="width: 100%; border-bottom: 1px solid black; border-collapse: collapse; font-size: 9px;">-->
+<!--                                <thead>-->
+<!--                                    <tr style="border-bottom: 1px solid black; background-color: #f5f5f5; font-size: 8.5px;">-->
+<!--                                        <th style="width: 5%; border-right: 1px solid black; padding: 4px; text-align: center;">-->
+<!--                                            Sr.-->
+<!--                                        </th>-->
+<!--                                        <th style="width: 53%; border-right: 1px solid black; padding: 4px; text-align: left;">-->
+<!--                                            Description of Goods-->
+<!--                                        </th>-->
+<!--                                        <th style="width: 14%; border-right: 1px solid black; padding: 4px; text-align: right;">-->
+<!--                                            Total Qty-->
+<!--                                        </th>-->
+<!--                                        <th style="width: 13%; border-right: 1px solid black; padding: 4px; text-align: right;">-->
+<!--                                            Net Price-->
+<!--                                        </th>-->
+<!--                                        <th style="width: 15%; padding: 4px; text-align: right;">Amount</th>-->
+<!--                                    </tr>-->
+<!--                                </thead>-->
+<!--                                <tbody>-->
+<!--                                    <t t-set="sr_no" t-value="1"/>-->
+<!--                                    <t t-foreach="o.invoice_line_ids.filtered(lambda l: l.display_type == 'product')"-->
+<!--                                       t-as="line">-->
+<!--                                        <tr>-->
+<!--                                            <td style="border-right: 1px solid black; text-align: center; padding: 5px 4px;">-->
+<!--                                                <span t-out="sr_no"/>-->
+<!--                                            </td>-->
+
+<!--                                            <td style="border-right: 1px solid black; padding: 5px;">-->
+<!--                                                <div style="font-weight: bold;">-->
+<!--                                                    HSN No. : 73259910-->
+<!--                                                </div>-->
+<!--                                                <div style="font-weight: bold;">-->
+<!--                                                    <span t-out="line.name"/>-->
+<!--                                                </div>-->
+<!--                                            </td>-->
+
+<!--                                            <td style="border-right: 1px solid black; text-align: right; padding: 5px;">-->
+<!--                                                <span t-out="int(line.quantity)"/>-->
+<!--                                                NOS.-->
+<!--                                            </td>-->
+
+<!--                                            <td style="border-right: 1px solid black; text-align: right; padding: 5px;">-->
+<!--                                                <span t-out="line.price_unit"/>-->
+<!--                                            </td>-->
+
+<!--                                            <td style="text-align: right; padding: 5px;">-->
+<!--                                                <span t-out="line.price_subtotal"/>-->
+<!--                                            </td>-->
+<!--                                        </tr>-->
+
+<!--                                        <t t-set="sr_no" t-value="sr_no + 1"/>-->
+<!--                                    </t>-->
+<!--                                </tbody>-->
+<!--                            </table>-->
+<!--                            <table class="table table-sm">-->
+<!--                                <tr>-->
+<!--                                    <td>-->
+<!--                                        <strong>Untaxed Amount</strong>-->
+<!--                                    </td>-->
+<!--                                    <td>-->
+<!--                                        <span t-field="o.amount_untaxed"></span>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                                <tr>-->
+<!--                                    <td>-->
+<!--                                        <strong>Tax</strong>-->
+<!--                                    </td>-->
+<!--                                    <td>-->
+<!--                                        <span t-field="o.amount_tax"></span>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                                <tr>-->
+<!--                                    <td>-->
+<!--                                        <strong>Total</strong>-->
+<!--                                    </td>-->
+<!--                                    <td>-->
+<!--                                        <span t-field="o.amount_total"></span>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+<!--                            </table>-->
+<!--                        </div>-->
+<!--                    </t>-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+<!--    </data>-->
+<!--</odoo>-->
+
+<odoo>
+    <data>
+        <template id="report_custom_invoice">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <table style="width: 100%; border-bottom: 1px solid black; border-collapse: collapse; font-size: 9px;">
+                                <tr>
+                                    <td style="width: 38%; border-right: 1px solid black; padding: 4px 6px; vertical-align: middle;">
+                                        <div>
+                                            <strong>GST No. :</strong>
+                                            24AAMFV5464H1ZT
+                                        </div>
+                                        <div>
+                                            <strong>PAN No. :</strong>
+                                            AAMFV5464H
+                                        </div>
+                                        <div>
+                                            <strong>STATE :</strong>
+                                            GUJARAT
+                                        </div>
+                                    </td>
+
+                                    <td style="width: 27%; border-right: 1px solid black; text-align: center; padding: 4px 6px; vertical-align: middle;">
+                                        <div style="font-size: 8px;">DEBIT MEMO</div>
+                                        <div style="font-size: 14px; font-weight: bold; color: #c00c0c;">TAX INVOICE
+                                        </div>
+                                    </td>
+
+                                    <td style="width: 35%; padding: 4px 6px; vertical-align: middle;">
+                                        <div style="font-size: 8px; font-weight: bold; text-align: right;">ORIGINAL FOR
+                                            BUYER
+                                        </div>
+                                        <div style="font-size: 11px; text-align: right;">
+                                            <strong>Invoice No.:</strong>
+                                            INV-001
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table style="width: 100%; border-bottom: 1px solid black; border-collapse: collapse; font-size: 9px;">
+                                <tr>
+
+                                    <td style="width: 50%; border-right: 1px solid black; padding: 6px; vertical-align: top;">
+
+                                        <div style="font-size: 8px; font-weight: bold; text-decoration: underline; margin-bottom: 4px; color: #555;">
+                                            <div>Name &amp; Address of Consignee &amp; Buyer:</div>
+                                        </div>
+
+                                        <div style="font-size: 10px; font-weight: bold; margin-bottom: 3px;">
+                                            ABC INDUSTRIES PVT LTD
+                                        </div>
+
+                                        <div style="font-size: 8.5px; line-height: 1.3; margin-bottom: 6px;">
+                                            RAJKOT, GUJARAT - 360001, INDIA
+                                        </div>
+
+                                        <table style="width: 100%; font-size: 8.5px;">
+                                            <tr>
+                                                <td style="width: 32%;">
+                                                    <strong>Your G.S.T. No. :</strong>
+                                                </td>
+                                                <td>24ABCDE1234F1Z5</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>
+                                                    <strong>PAN No. :</strong>
+                                                </td>
+                                                <td>ABCDE1234F</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>
+                                                    <strong>Name of Goods :</strong>
+                                                </td>
+                                                <td>CYLINDER HEAD CASTING</td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>
+                                                    <strong>HSN No. :</strong>
+                                                </td>
+                                                <td>73259910</td>
+                                            </tr>
+                                        </table>
+
+                                    </td>
+
+                                    <td style="width: 50%; padding: 6px; vertical-align: top;">
+
+                                        <div>
+                                            <strong>Invoice No. :</strong>
+                                            INV-001
+                                        </div>
+                                        <div>
+                                            <strong>Date :</strong>
+                                            12/06/2026
+                                        </div>
+                                        <div>
+                                            <strong>Challan No. :</strong>
+                                            CH-001
+                                        </div>
+                                        <div>
+                                            <strong>Order No. :</strong>
+                                            ORD-001
+                                        </div>
+                                        <div>
+                                            <strong>Transport :</strong>
+                                            ROAD
+                                        </div>
+                                        <div>
+                                            <strong>L.R. No. :</strong>
+                                            LR-001
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- =========================
+        SCHOOL DEMO DATA
+    ========================== -->
+
+    <record id="school_demo_1" model="school.school">
+        <field name="name">Sunrise Public School</field>
+        <field name="code">SCH001</field>
+        <field name="address">Surat, Gujarat</field>
+        <field name="phone">9876543210</field>
+        <field name="email">sunrise@school.com</field>
+        <field name="fees">10000</field>
+        <field name="school_category">primary</field>
+        <field name="is_active">1</field>
+    </record>
+
+    <record id="school_demo_2" model="school.school">
+        <field name="name">Green Valley School</field>
+        <field name="code">SCH002</field>
+        <field name="address">Ahmedabad, Gujarat</field>
+        <field name="phone">9123456780</field>
+        <field name="email">greenvalley@school.com</field>
+        <field name="fees">15000</field>
+        <field name="school_category">middle</field>
+        <field name="is_active">1</field>
+    </record>
+
+    <record id="school_demo_3" model="school.school">
+        <field name="name">Modern Secondary School</field>
+        <field name="code">SCH003</field>
+        <field name="address">Mumbai, Maharashtra</field>
+        <field name="phone">9988776655</field>
+        <field name="email">modern@school.com</field>
+        <field name="fees">20000</field>
+        <field name="school_category">private</field>
+        <field name="is_active">1</field>
+    </record>
+
+</odoo>

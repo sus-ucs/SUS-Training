@@ -1,0 +1,43 @@
+<!--<odoo>-->
+<!--   <data>-->
+<!--       <record id="action_report_student" model="ir.actions.report">-->
+<!--           <field name="name">Student Details</field>-->
+<!--           <field name="model">school.student</field>-->
+<!--           <field name="report_type">qweb-pdf</field>-->
+<!--           <field name="report_name">school_management.report_student</field>-->
+<!--           <field name="report_file">school_management.report_student</field>-->
+<!--           <field name="binding_model_id" ref="model_school_student"/>-->
+<!--           <field name="binding_type">report</field>-->
+<!--       </record>-->
+<!--   </data>-->
+<!--</odoo>-->
+
+
+<odoo>
+    <data>
+        <record id="paperformat_school_student" model="report.paperformat">
+            <field name="name">A4 (No Margin)</field>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">35</field>
+            <field name="margin_bottom">0</field>
+            <field name="margin_left">35</field>
+            <field name="margin_right">0</field>
+            <field name="page_height">0</field>
+            <field name="page_width">0</field>
+            <field name="header_line" eval="True"/>
+            <field name="header_spacing">32</field>
+            <field name="dpi">100</field>
+        </record>
+        <record id="action_school_student" model="ir.actions.report">
+            <field name="name">School student Details</field>
+            <field name="model">school.school</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">school_management.report_school_student</field>
+            <field name="report_file">school_management.report_school_student</field>
+            <field name="binding_model_id" ref="model_school_school"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="school_management.paperformat_school_student"/>
+        </record>
+    </data>
+</odoo>

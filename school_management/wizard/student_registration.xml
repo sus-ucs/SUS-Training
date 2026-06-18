@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_student_wizard_form" model="ir.ui.view">
+        <field name="name">student.wizard.form</field>
+        <field name="model">student.registration.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Student">
+                <group>
+                    <field name="name"/>
+                    <field name="school_id"/>
+                </group>
+                <header>
+                    <button name="action_create_student" string="Create" type="object" class="btn-primary"/>
+                   <button string="Cancel" special="cancel"/>
+
+                </header>
+            </form>
+        </field>
+    </record>
+</odoo>

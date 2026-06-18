@@ -1,0 +1,52 @@
+<odoo>
+        <record id="teacher_list_view" model="ir.ui.view">
+            <field name="name">teacher.list</field>
+            <field name="model">school.teacher</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="employeeCode"/>
+                    <field name="experience"/>
+                    <field name="salary"/>
+                    <field name="qualification"/>
+                    <field name="joining_date"/>
+                    <field name="lastLogin"/>
+                    <field name="certificate"/>
+                </list>
+            </field>
+        </record>
+        <record id="teacher_form_view" model="ir.ui.view">
+            <field name="name">teacher.form</field>
+            <field name="model">school.teacher</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="employeeCode"/>
+                                <field name="experience"/>
+                                <field name="salary"/>
+                                <field name="school_id"/>
+                            </group>
+
+                            <group>
+                                <field name="qualification"/>
+                                <field name="joining_date"/>
+                                <field name="lastLogin"/>
+                                <field name="certificate"/>
+                                <field name="subject_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+        <record id="teacher_action" model="ir.actions.act_window">
+            <field name="name">Teacher Module</field>
+            <field name="res_model">school.teacher</field>
+            <field name="view_mode">list,form</field>
+        </record>
+       <menuitem id="teacher_menu_root" name="Teachers" parent="menu_root" action="teacher_action"/>
+</odoo>

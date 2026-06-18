@@ -1,0 +1,5 @@
+<odoo>
+    <data>
+        <menuitem name = "School Management " id = "menu_root"/>
+    </data>
+</odoo>

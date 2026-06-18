@@ -1,0 +1,44 @@
+<odoo>
+    <record id="module_category_approval" model="ir.module.category">
+        <field name="name">Approval System</field>
+    </record>
+
+    <record model="res.groups.privilege" id="res_groups_privilege_approval">
+        <field name="name">Approval</field>
+        <field name="category_id" ref="school_management.module_category_approval"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_app_l1" model="res.groups">
+        <field name="name">Approval l1</field>
+        <field name="sequence">50</field>
+        <field name="privilege_id" ref="res_groups_privilege_approval"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+
+    </record>
+    <record id="group_app_l2" model="res.groups">
+        <field name="name">Approval l2</field>
+        <field name="sequence">50</field>
+        <field name="privilege_id" ref="res_groups_privilege_approval"/>
+        <field name="implied_ids" eval="[(4, ref('school_management.group_app_l1'))]"/>
+
+    </record>
+    <record id="group_app_l3" model="res.groups">
+        <field name="name">Approval l3</field>
+        <field name="sequence">50</field>
+        <field name="privilege_id" ref="res_groups_privilege_approval"/>
+        <field name="implied_ids" eval="[(4, ref('school_management.group_app_l2'))]"/>
+    </record>
+
+      <record id="group_school_student" model="res.groups">
+        <field name="name">Student</field>
+    </record>
+
+    <record id="rule_student_own_record" model="ir.rule">
+        <field name="name">Student: Own Record Only</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="groups" eval="[(4, ref('school_management.group_school_student'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<odoo>
+    <record id="mail_template_birthday_wish_template" model="mail.template">
+        <field name="name">BIrthday Wish</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="subject">Happy Birthday!!!!!!</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Dear
+                    <t t-out="object.name"/>
+                </p>
+                <p>Happy Birthday!</p>
+                <p>may your life filled with the lots of happiness prospeirty love and peace</p>
+                <p>wishing you a wonderful year ahead</p>
+            </div>
+        </field>
+    </record>
+</odoo>

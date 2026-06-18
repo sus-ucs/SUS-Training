@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_student,access_school_student,model_school_student,,1,1,1,1
+access_school_school,access_school_school,model_school_school,,1,1,1,1
+access_school_teacher,access_school_teacher,model_school_teacher,,1,1,1,1
+access_school_subject,access_school_subject,model_school_subject,,1,1,1,1
+access_school_registration,access_school_registration,model_school_registration,,1,1,1,1
+access_student_registration_wizard,access_student_registration_wizard,model_student_registration_wizard,,1,1,1,1
+access_college_subject,college.subject,model_college_subject,,1,1,1,1
+access_sale_order_wizard_user,access.sale.order.wizard.user,model_sale_order_wizard,,1,1,1,1
+access_sale_order_wizard_line,access.sale.order.wizard.line,model_sale_order_wizard_line,,1,1,1,1
+access_stock_wizard_user,access.stock.wizard.user,model_stock_wizard,,1,1,1,1
+access_stock_wizard_line_user,access.stock.wizard.line.user,model_stock_wizard_line,,1,1,1,1

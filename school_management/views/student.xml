@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="student_list_view" model="ir.ui.view">
+        <field name="name">school_student_list</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list>
+<!--                <field name="name"/>-->
+                <field name="user_id"/>
+                <field name="dob"/>
+                <field name="roll"/>
+                <field name="percentage"/>
+                <field name="gender"/>
+                <field name="id_proof"/>
+                <field name="admission_datetime"/>
+                <field name="is_active"/>
+                <field name="standered"/>
+            </list>
+        </field>
+    </record>
+    <record id="student_form_view" model="ir.ui.view">
+        <field name="name">school_student_form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <header>
+                        <button name="search_students" string="search students" type="object" class="btn-primary"/>
+                        <button name="search_studentss" string="search studentss" type="object" class="btn-primary"/>
+                        <button name="browse_student" string="browse students" type="object" class="btn-primary"/>
+                        <button name="search_count_stu" string="search count students" type="object"
+                                class="btn-primary"/>
+                        <button name="delete_student" string="delete student" type="object" class="btn-primary"/>
+                        <button name="mapped_student_emails" string="Mapped student emails" type="object"
+                                class="btn-primary"/>
+                        <button name="filtered_male_students" string="Filtered Male Students" type="object"
+                                class="btn-primary"/>
+                    </header>
+                    <group>
+                        <group>
+<!--                            <field name="name" widget="CopyClipboardChar"/>-->
+                            <field name="user_id"/>
+                            <field name="dob"/>
+                            <field name="age"/>
+                            <field name="email"/>
+                            <field name="roll"/>
+                            <field name="remarks"/>
+                            <field name="gender" widget="radio"/>
+                            <field name="school_id"/>
+                            <field name="standered"/>
+                        </group>
+                        <group>
+                            <field name="percentage" widget="percentage"/>
+                            <field name="admission_datetime"/>
+                            <field name="is_active" widget="boolean_toggle"/>
+                            <field name="photo" widget="image" options="{'size': [50, 50]}"/>
+                            <field name="id_proof" widget="pdf_viewer"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="HTML">
+                            <field name="html"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="act_report_xml_search_view" model="ir.ui.view">
+        <field name="name">school.student.search</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+                <group>
+<!--                    <field name="name"/>-->
+                    <field name="roll"/>
+                    <field name="gender"/>
+                </group>
+                <group>
+                    <filter string="Male" name="male" domain="[('gender','=','male')]"/>
+                    <filter string="Female" name="female" domain="[('gender','=','female')]"/>
+                    <filter string="IsActive" name="is active" domain="[('is_active','=','True')]"/>
+                    <filter string="IsInactive" name="is inactive" domain="[('is_active','=','False')]"/>
+                </group>
+                <group>
+                    <filter string="Gender" name="group_by_gender"
+                            context="{'group_by':'gender'}"/>
+                    <filter string="Is Active" name="group_by_is_active"
+                            context="{'group_by':'is_active'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_standered_change_view" model="ir.actions.server">
+        <field name="name">Standered Change</field>
+        <field name="model_id" ref="school_management.model_school_student"/>
+        <field name="binding_model_id" ref="school_management.model_school_student"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_standered_change()</field>
+    </record>
+    <record id="ir_cron_birthday_wish" model="ir.cron">
+        <field name="name">Birthday Wish</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="code">model.send_birthday_wishes()</field>
+        <field name="state">code</field>
+    </record>
+
+    <record id="student_action" model="ir.actions.act_window">
+        <field name="name">student Module</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+    <menuitem id="student_menu_root" name="Students" parent="menu_root" action="student_action"/>
+</odoo>
