@@ -1,0 +1,29 @@
+<odoo>
+    <record id="view_sale_order_wizard_form" model="ir.ui.view">
+        <field name="name">sale.order.wizard.form</field>
+        <field name="model">sale.order.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="update_all_sol_qty"/>
+                    <field name="update_quantaties"/>
+                </group>
+                <group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="price_unit"/>
+                            <field name="price_subtotal"/>
+                        </list>
+                    </field>
+                </group>
+
+                <footer>
+                    <button name="action_update" string="Update Qty" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
