@@ -1,0 +1,50 @@
+<odoo>
+    <record id="sale_order_view" model="ir.ui.view">
+        <field name="name">sale.order.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="notes"/>
+                <field name="amount"/>
+                <field name="college" invisible="state!='sale'"/>
+            </xpath>
+            <xpath expr="//field[@name='product_template_id']" position="after">
+                <field name="description"/>
+                <field name="text"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_update_quantities_wizard" string="Update Quantaties"
+                        type="object" class="btn-primary"/>
+                <button name="action_approve_l1" string="Approve l1" type="object" invisible="state != 'l1'"
+                        groups="school_management.group_app_l1"/>
+                <button name="action_approve_l2" string="Approve l2" type="object" invisible="state != 'l2'"
+                        groups="school_management.group_app_l2"/>
+                <button name="action_approve_l3" string="Approve l3" type="object" invisible="state != 'l3'"
+                        groups="school_management.group_app_l3"/>
+                <button name="action_refuse" string="refuse" type="object"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="replace">
+                <field name="state"
+                       widget="statusbar"
+                       statusbar_visible="draft,sent,l1,l2,l3,sale"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Approval Log">
+                    <field name="approval_log" readonly="1"/>
+                </page>
+            </xpath>
+            <!--            <xpath expr="//field[@name='order_line']/field[@name='product_template_id']" position="after">-->
+            <!--                <field name="description"/>-->
+            <!--            </xpath>-->
+        </field>
+    </record>
+    <record id="action_bulk_confirm_quatations_view" model="ir.actions.server">
+        <field name="name">Bulk Confirm Quatation</field>
+        <field name="model_id" ref="school_management.model_sale_order"/>
+        <field name="binding_model_id" ref="school_management.model_sale_order"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_bulk_confirm_quatations()</field>
+    </record>
+</odoo>
