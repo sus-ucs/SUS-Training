@@ -1,0 +1,24 @@
+<odoo>
+    <record id="mrp_production_list_inherit_custom" model="ir.ui.view">
+        <field name="name">mrp.production.list.custom</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="mo_status"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_production_form_inherit_custom" model="ir.ui.view">
+        <field name="name">mrp.production.form.custom</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="custom_field_from_so_to_mo"/>
+                <field name="mo_status" invisible="mrp_production_child_count == 0"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
