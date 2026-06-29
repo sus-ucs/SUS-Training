@@ -1,0 +1,38 @@
+<odoo>
+    <record id="hr_employee_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.view.form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <header>
+                <button name="action_terminated" string="Termiante" type="object"/>
+            </header>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+            <button name="action_view_probation" type="object" class="oe_stat_button">
+                <field name="left_probation_days" widget="statinfo" string="days left"/>
+            </button>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string='probation Details'>
+                    <group>
+                        <field name="join_date"/>
+                        <field name="probation_end_date"/>
+                        <field name="probation_status"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="ir_cron_probation_period_status" model="ir.cron">
+        <field name="name">probation period status</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_probation_status()</field>
+        <field name="active">True</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+</odoo>
